@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Log In{% endblock title %}
+{% block content %}
+{% load static %} 
+<div class="w3-content">
+    <h2 class="w2-card-4 st-text-green">Log In</h2>
+<form method="post" class="w3-container">
+    {% csrf_token %}
+    <label class="st-text-green">Email</label>
+    <input type="email"  name="login" class="w3-input w3-border">
+
+    <label class="st-text-green">Password</label>
+    <input type="password" name="password"  class="w3-input w3-border">
+
+    <button class="w3-btn st-green w3-round-large w3-margin-top w3-border" type="submit">Log In</button>
+
+    <p>Don't have an account yet?</p> <a href="{% url 'account_signup' %}" class="w3-btn st-green">Sign up</a>
+</form>
+</div>
+{% endblock content %}
